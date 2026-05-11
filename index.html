@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Generador Variables Binarizadas
+</title>
+
+<style>
+
+/*==============================
+RESET
+==============================*/
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Segoe UI,Arial,sans-serif;
+background:#eef2f7;
+color:#1e293b;
+}
+
+/*==============================
+HEADER
+==============================*/
+
+header{
+background:
+linear-gradient(
+135deg,
+#6c3cff,
+#3aa6ff
+);
+color:white;
+padding:22px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+box-shadow:
+0 4px 18px
+rgba(0,0,0,.15);
+}
+
+.title h1{
+font-size:30px;
+font-weight:700;
+margin-bottom:4px;
+}
+
+.title p{
+opacity:.9;
+font-size:14px;
+}
+
+/*==============================
+BUTTONS
+==============================*/
+
+button{
+border:none;
+padding:12px 22px;
+border-radius:12px;
+background:
+linear-gradient(
+135deg,
+#6c3cff,
+#4f46e5
+);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:.25s;
+box-shadow:
+0 4px 14px
+rgba(108,60,255,.25);
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:
+0 10px 22px
+rgba(108,60,255,.35);
+}
+
+.copy-btn{
+background:white;
+color:#6c3cff;
+}
+
+/*==============================
+MAIN
+==============================*/
+
+.container{
+padding:35px;
+max-width:1600px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:28px;
+}
+
+.section{
+background:white;
+padding:30px;
+border-radius:24px;
+box-shadow:
+0 8px 28px
+rgba(0,0,0,.08);
+}
+
+.section h2{
+margin-bottom:20px;
+color:#4f46e5;
+font-size:24px;
+}
+
+/*==============================
+INPUTS
+==============================*/
+
+.controls{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+input{
+padding:14px;
+border-radius:12px;
+border:1px solid #d1d5db;
+width:220px;
+font-size:15px;
+}
+
+input:focus{
+outline:none;
+border-color:#6c3cff;
+box-shadow:
+0 0 0 4px
+rgba(108,60,255,.15);
+}
+
+/*==============================
+GRID
+==============================*/
+
+.grid{
+display:grid;
+grid-template-columns:
+1fr 1fr;
+gap:25px;
+}
+
+/*==============================
+TEXTAREAS
+==============================*/
+
+textarea{
+width:100%;
+height:450px;
+resize:none;
+border-radius:18px;
+padding:18px;
+border:1px solid #cbd5e1;
+font-family:Consolas;
+font-size:14px;
+line-height:1.6;
+background:#fafafa;
+transition:.2s;
+}
+
+textarea:focus{
+outline:none;
+background:white;
+border-color:#6c3cff;
+box-shadow:
+0 0 0 4px
+rgba(108,60,255,.12);
+}
+
+/*==============================
+OUTPUT
+==============================*/
+
+.output{
+background:#d6d9e2;
+color:#000000;
+padding:24px;
+border-radius:18px;
+font-family:Consolas;
+font-size:14px;
+line-height:1.7;
+white-space:pre-wrap;
+overflow:auto;
+min-height:240px;
+border:1px solid #d9dee6;
+}
+
+/*==============================
+OUTPUT HEADER
+==============================*/
+
+.output-container{
+position:relative;
+}
+
+.output-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:12px;
+}
+
+.output-header h3{
+font-size:18px;
+font-weight:600;
+color:#334155;
+}
+
+.copy-output-btn{
+padding:10px 16px;
+font-size:13px;
+border-radius:10px;
+background:
+linear-gradient(
+135deg,
+#0ea5e9,
+#2563eb
+);
+box-shadow:
+0 4px 10px
+rgba(37,99,235,.2);
+}
+
+.copy-output-btn:hover{
+transform:translateY(-1px);
+}
+
+/*==============================
+INFO BOX
+==============================*/
+
+.info-box{
+background:#f8fafc;
+padding:20px;
+border-radius:18px;
+border:1px solid #e2e8f0;
+line-height:2;
+min-height:250px;
+}
+
+/*==============================
+RESPONSIVE
+==============================*/
+
+@media(max-width:1000px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+header{
+flex-direction:column;
+align-items:flex-start;
+gap:15px;
+}
+
+.container{
+padding:20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="title">
+
+<h1>
+Generador Variables Binarizadas
+</h1>
+
+<p>
+Automatizador MDD / mrScript
+</p>
+
+</div>
+
+<button
+class="copy-btn"
+onclick="copyAll()">
+
+Copiar Todo
+
+</button>
+
+</header>
+
+<div class="container">
+
+<!-- CONFIG -->
+
+<div class="section">
+
+<h2>
+1. Configuración de marcas
+</h2>
+
+<div class="controls">
+
+<input
+type="number"
+id="brandCount"
+value="15"
+placeholder="Cantidad marcas">
+
+<button
+onclick="generateDatasource()">
+
+Generar
+
+</button>
+
+</div>
+
+</div>
+
+<!-- INPUT DATASOURCE -->
+
+<div class="section">
+
+<h2>
+2. InputDatasource
+</h2>
+
+<div class="grid">
+
+<div class="output-container">
+
+<div class="output-header">
+
+<h3>
+Datasource
+</h3>
+
+<button
+class="copy-output-btn"
+onclick="copySection('datasourceOutput',this)">
+
+Copiar
+
+</button>
+
+</div>
+
+<div
+class="output"
+id="datasourceOutput">
+</div>
+
+</div>
+
+<div class="output-container">
+
+<div class="output-header">
+
+<h3>
+Select Case
+</h3>
+
+<button
+class="copy-output-btn"
+onclick="copySection('selectCaseOutput',this)">
+
+Copiar
+
+</button>
+
+</div>
+
+<div
+class="output"
+id="selectCaseOutput">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- VARIABLES -->
+
+<div class="section">
+
+<h2>
+3. Variables Originales
+</h2>
+
+<div class="grid">
+
+<div>
+
+<textarea
+id="originalVariables"
+placeholder="Pega aquí una o varias variables MDD">
+</textarea>
+
+<br><br>
+
+<button
+onclick="processVariables()">
+
+Generar Binarización
+
+</button>
+
+</div>
+
+<div>
+
+<h3>
+Información detectada
+</h3>
+
+<div
+class="info-box"
+id="detectedInfo">
+
+Esperando variable...
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RESULTADOS -->
+
+<div class="section">
+
+<h2>
+4. Variables Binarizadas
+</h2>
+
+<div class="output-container">
+
+<div class="output-header">
+
+<h3>
+Resultado
+</h3>
+
+<button
+class="copy-output-btn"
+onclick="copySection('binarizedOutput',this)">
+
+Copiar
+
+</button>
+
+</div>
+
+<div
+class="output"
+id="binarizedOutput">
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>
+5. Lógica de llenado
+</h2>
+
+<div class="output-container">
+
+<div class="output-header">
+
+<h3>
+Resultado
+</h3>
+
+<button
+class="copy-output-btn"
+onclick="copySection('logicOutput',this)">
+
+Copiar
+
+</button>
+
+</div>
+
+<div
+class="output"
+id="logicOutput">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/*=====================================
+COPIAR TODO
+=====================================*/
+
+function copyAll(){
+
+const text =
+document.getElementById(
+"datasourceOutput"
+).innerText
+
++ "\n\n"
+
++ document.getElementById(
+"selectCaseOutput"
+).innerText
+
++ "\n\n"
+
++ document.getElementById(
+"binarizedOutput"
+).innerText
+
++ "\n\n"
+
++ document.getElementById(
+"logicOutput"
+).innerText;
+
+navigator.clipboard
+.writeText(text);
+
+alert(
+"Código copiado"
+);
+
+}
+
+/*=====================================
+COPIAR UNA SECCION
+=====================================*/
+
+function copySection(
+id,
+button
+){
+
+const text =
+document.getElementById(
+id
+).innerText;
+
+navigator.clipboard
+.writeText(text);
+
+const original =
+button.innerText;
+
+button.innerText =
+"Copiado ✓";
+
+setTimeout(()=>{
+
+button.innerText =
+original;
+
+},1500);
+
+}
+
+/*=====================================
+GENERAR INPUTDATASOURCE
+=====================================*/
+
+function generateDatasource(){
+
+const count =
+parseInt(
+document.getElementById(
+"brandCount"
+).value
+);
+
+let datasource = "";
+
+let selectCase =
+`Select Case (dmgrJob.CurrentInputDataSource)\n`;
+
+for(let i=1;i<=count;i++){
+
+datasource +=
+`InputDatasource(Input${i}, "DATA_INPUT_${i}")
+ConnectionString="Provider = mrOleDB.Provider.2; _
+Data Source = mrDataFiledsc; _
+Location = "+ RUTA_BASE_ORI +"\\"
++ PROJECTID +".ddf; _
+Initial Catalog = "+ RUTA_BASE_ORI +"\\"
++ PROJECTID +".mdd"
+
+SelectQuery = "SELECT "+ LstVARs +" From hData" + " " + fltBDD
+
+End InputDatasource
+
+
+`;
+
+selectCase +=
+`\tCase ${i-1}
+\t\tGen_Binarizada(dmgrGlobal,${i},{_${i}})
+`;
+}
+
+selectCase +=
+`End Select`;
+
+document.getElementById(
+"datasourceOutput"
+).innerText =
+datasource;
+
+document.getElementById(
+"selectCaseOutput"
+).innerText =
+selectCase;
+
+}
+
+/*=====================================
+PROCESAR VARIABLES
+=====================================*/
+
+function processVariables(){
+
+const text =
+document.getElementById(
+"originalVariables"
+).value.trim();
+
+if(!text){
+
+alert(
+"Pegue variables MDD"
+);
+
+return;
+}
+
+/* dividir variables */
+const variables =
+splitVariables(text);
+
+let binaText = "";
+let logicText = "";
+let infoText = "";
+
+variables.forEach(v=>{
+
+const data =
+parseMDD(v);
+
+infoText +=
+renderInfo(data)
++ "<hr><br>";
+
+binaText +=
+generateBina(data)
++ "\n\n";
+
+logicText +=
+generateLogic(data)
++ "\n\n";
+
+});
+
+document.getElementById(
+"detectedInfo"
+).innerHTML =
+infoText;
+
+document.getElementById(
+"binarizedOutput"
+).innerText =
+binaText;
+
+document.getElementById(
+"logicOutput"
+).innerText =
+logicText;
+
+}
+
+/*=====================================
+DIVIDIR VARIABLES
+=====================================*/
+
+function splitVariables(text){
+
+const regex =
+/([A-Z0-9_]+\s+"[\s\S]*?;)/g;
+
+const matches =
+text.match(regex);
+
+return matches || [text];
+
+}
+
+/*=====================================
+PARSER MDD
+=====================================*/
+
+function parseMDD(text){
+
+const result = {
+
+original:text,
+name:"",
+label:"",
+isLoop:false,
+field:"",
+fieldType:"",
+fieldRange:"",
+loopCategories:"",
+fieldCategories:"",
+type:""
+};
+
+/* variable */
+
+const varMatch =
+text.match(
+/^\s*([A-Z0-9_]+)\s+"/m
+);
+
+if(varMatch){
+
+result.name =
+varMatch[1];
+
+}
+
+/* label */
+
+const labelMatch =
+text.match(
+/^\s*[A-Z0-9_]+\s+"([^"]+)"/m
+);
+
+if(labelMatch){
+
+result.label =
+labelMatch[1];
+
+}
+
+/* loop */
+
+result.isLoop =
+/\bloop\b/i
+.test(text);
+
+/* SIMPLE */
+
+if(!result.isLoop){
+
+result.type =
+"simple";
+
+return result;
+
+}
+
+/* categorias loop */
+
+const loopMatch =
+text.match(
+/loop\s*\{([\s\S]*?)\}\s*fields/i
+);
+
+if(loopMatch){
+
+result.loopCategories =
+loopMatch[1].trim();
+
+}
+
+/* field */
+
+const fieldMatch =
+text.match(
+/([A-Z0-9_]+)\s*""\s*categorical/i
+);
+
+if(fieldMatch){
+
+result.field =
+fieldMatch[1];
+
+}
+
+/* range */
+
+const rangeMatch =
+text.match(
+/categorical\s*(\[[^\]]+\])/i
+);
+
+if(rangeMatch){
+
+result.fieldRange =
+rangeMatch[1];
+
+}
+
+/* categorias field */
+
+const fieldCats =
+text.match(
+/categorical\s*\[[^\]]+\]\s*\{([\s\S]*?)\}\s*;/i
+);
+
+if(fieldCats){
+
+result.fieldCategories =
+fieldCats[1].trim();
+
+}
+
+/* detectar tipo */
+
+if(
+result.fieldRange
+.includes("[1..]")
+){
+
+result.type =
+"loop_multi";
+
+}else{
+
+result.type =
+"loop_simple";
+
+}
+
+return result;
+
+}
+
+/*=====================================
+INFO
+=====================================*/
+
+function renderInfo(data){
+
+return `
+<b>Variable:</b>
+${data.name}
+
+<br>
+
+<b>Loop:</b>
+${data.isLoop ? "Sí":"No"}
+
+<br>
+
+<b>Tipo:</b>
+${data.type}
+
+<br>
+
+<b>Field:</b>
+${data.field || "N/A"}
+
+`;
+
+}
+
+/*=====================================
+VARIABLE BINARIZADA
+=====================================*/
+
+function generateBina(data){
+
+const binaName =
+data.name + "_BINA";
+
+/* SIMPLE */
+
+if(
+data.type ===
+"simple"
+){
+
+return `${binaName} "${data.label}"
+categorical [1..1]
+{
+    _1 "Yes" [ value = 1 ],
+    _0 "No" [ value = 0 ]
+};`;
+
+}
+
+/* LOOP SIMPLE */
+
+if(
+data.type ===
+"loop_simple"
+){
+
+return `${binaName} "${data.label}"
+categorical [1..1]
+{
+${data.fieldCategories}
+};`;
+
+}
+
+/* LOOP MULTI */
+
+return `${binaName} "${data.label}" LOOP
+{
+${data.fieldCategories}
+}
+ran fields -
+(
+    ${data.field} ""
+    categorical [1..1]
+    {
+        _1 "Yes" [ value = 1 ],
+        _0 "No" [ value = 0 ]
+    };
+
+)
+expand grid;`;
+
+}
+
+/*=====================================
+LOGICA
+=====================================*/
+
+function generateLogic(data){
+
+const bina =
+data.name
++ "_BINA";
+
+/* SIMPLE */
+
+if(
+data.type ===
+"simple"
+){
+
+return `if ${data.name}.ContainsAny(ccategorical(xMarca)) Then
+    ${bina} = {_1}
+else
+    ${bina} = {_0}
+end if`;
+
+}
+
+/* LOOP SIMPLE */
+
+if(
+data.type ===
+"loop_simple"
+){
+
+return `${bina} = null
+
+If Not IsEmpty(${data.name}[CCategorical(xMarca)].${data.field}) Then
+    ${bina} = ${data.name}[CCategorical(xMarca)].${data.field}
+End If`;
+
+}
+
+/* LOOP MULTI */
+
+return `For Each xCat In ${bina}.Categories
+    If (${data.name}[cCategorical(xMarca)].${data.field}.ContainsAny(xCat)) Then
+        ${bina}[xCat.Name].${data.field} = {_1}
+    Else
+        ${bina}[xCat.Name].${data.field} = {_0}
+    End If
+Next`;
+
+}
+
+</script>
+
+</body>
+</html>
